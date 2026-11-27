@@ -1,1 +1,55 @@
-..
+#include <stdio.h>
+
+int main()
+{
+    int choice;
+    float amount[10];
+    char category[10];
+    int n = 0, i;
+    char search;
+
+    printf("1. Add Expense\n");
+    printf("2. View Expenses\n");
+    printf("3. Search by Category\n");
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    if (choice == 1)
+    {
+        printf("Enter amount: ");
+        scanf("%f", &amount[n]);
+
+        printf("Enter category (A/B/C): ");
+        scanf(" %c", &category[n]);
+
+        printf("Expense Added");
+    }
+    else if (choice == 2)
+    {
+        for (i = 0; i <= n; i++)
+        {
+            printf("\nAmount = %.2f", amount[i]);
+            printf("\nCategory = %c", category[i]);
+        }
+    }
+    else if (choice == 3)
+    {
+        printf("Enter category: ");
+        scanf(" %c", &search);
+
+        if (category[0] == search)
+        {
+            printf("Amount = %.2f", amount[0]);
+        }
+        else
+        {
+            printf("Expense not found");
+        }
+    }
+    else
+    {
+        printf("Invalid Choice");
+    }
+
+    return 0;
+}
